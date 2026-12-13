@@ -11,9 +11,9 @@ describe('AppComponent', () => {
     });
   });
 
-  it(`has 'simple-twitch' as title`, () => {
+  it(`has 'simple-gallery' as title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
-    expect(fixture.componentInstance.title).toEqual('simple-twitch');
+    expect(fixture.componentInstance.title).toEqual('simple-gallery');
   });
 
   it('renders the header, the channel sidebar and the router outlet', () => {

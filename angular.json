@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "simple-twitch": {
+    "simple-gallery": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -18,7 +18,7 @@
           "builder": "@angular/build:application",
           "options": {
             "outputPath": {
-              "base": "dist/simple-twitch",
+              "base": "dist/simple-gallery",
               "browser": ""
             },
             "index": "src/index.html",
@@ -80,18 +80,18 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "buildTarget": "simple-twitch:build"
+            "buildTarget": "simple-gallery:build"
           },
           "configurations": {
             "production": {
-              "buildTarget": "simple-twitch:build:production"
+              "buildTarget": "simple-gallery:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n",
           "options": {
-            "buildTarget": "simple-twitch:build"
+            "buildTarget": "simple-gallery:build"
           }
         },
         "test": {

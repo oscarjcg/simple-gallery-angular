@@ -1,4 +1,4 @@
-# SimpleTwitch (In development)
+# SimpleGallery (In development)
 
 [![Build](https://github.com/oscarjcg/simple-twitch/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/oscarjcg/simple-twitch/actions/workflows/build.yml)
 [![Tests](https://github.com/oscarjcg/simple-twitch/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/oscarjcg/simple-twitch/actions/workflows/test.yml)
@@ -38,16 +38,16 @@
     * `docker compose up`
 * Delete container (not image and node_modules)
     * `docker compose down`
-* Production build (output in `dist/simple-twitch`)
-    * `docker compose run --rm st-angular-build`
+* Production build (output in `dist/simple-gallery`)
+    * `docker compose run --rm sg-angular-build`
 * Deploy to Firebase Hosting
     * `firebase deploy`
 
 **Testing** (Docker only, no backend needed):
-* Unit tests (Vitest + jsdom), coverage report in `coverage/simple-twitch`
-    * `docker compose --profile test run --rm st-angular-test`
+* Unit tests (Vitest + jsdom), coverage report in `coverage/simple-gallery`
+    * `docker compose --profile test run --rm sg-angular-test`
 * UI tests (Playwright, Chromium). The API and socket.io server are mocked with the fixtures in `e2e/fixtures`. HTML report in `playwright-report/`
-    * `docker compose --profile test run --rm st-angular-e2e`
+    * `docker compose --profile test run --rm sg-angular-e2e`
 * Run a single unit spec file
-    * `docker compose --profile test run --rm st-angular-test npx ng test --watch=false --include=src/app/channel`
+    * `docker compose --profile test run --rm sg-angular-test npx ng test --watch=false --include=src/app/channel`
 * On every push and pull request, GitHub Actions runs the production build (`.github/workflows/build.yml`) and both test suites (`.github/workflows/test.yml`). The badges at the top show the latest result on `master`

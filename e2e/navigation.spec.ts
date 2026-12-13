@@ -7,7 +7,7 @@ test.describe('Navigation', () => {
     const discover = header.locator('li', { hasText: 'Discover' });
     const browse = header.locator('li', { hasText: 'Browse' });
 
-    await expect(header.locator('.navbar-brand')).toHaveText('Simple Twitch');
+    await expect(header.locator('.navbar-brand')).toHaveText('Simple Gallery');
     await expect(discover).toHaveClass(/active/);
     await expect(browse).not.toHaveClass(/active/);
 

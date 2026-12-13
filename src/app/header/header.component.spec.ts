@@ -17,7 +17,7 @@ describe('HeaderComponent', () => {
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
 
-    expect(el.querySelector('.navbar-brand')?.textContent).toContain('Simple Twitch');
+    expect(el.querySelector('.navbar-brand')?.textContent).toContain('Simple Gallery');
     const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('.navbar-nav a'));
     expect(links.map(a => [a.textContent.trim(), a.getAttribute('href')])).toEqual([
       ['Discover', '/'],

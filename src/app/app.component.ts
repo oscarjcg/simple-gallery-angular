@@ -11,5 +11,5 @@ import { SimpleChannelListComponent } from './simple-channel-list/simple-channel
     imports: [HeaderComponent, SimpleChannelListComponent, RouterOutlet]
 })
 export class AppComponent {
-  title = 'simple-twitch';
+  title = 'simple-gallery';
 }

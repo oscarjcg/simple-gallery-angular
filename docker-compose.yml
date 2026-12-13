@@ -1,27 +1,27 @@
 services:
-  st-angular:
+  sg-angular:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
       - "4201:4201"
-    container_name: st-angular
+    container_name: sg-angular
     volumes:
-       - .:/usr/src/simple-twitch
-       - node_modules:/usr/src/simple-twitch/node_modules
+       - .:/usr/src/simple-gallery
+       - node_modules:/usr/src/simple-gallery/node_modules
     command: sh -c "npm install && npm start"
 
-  st-angular-build:
+  sg-angular-build:
     build:
       context: .
       dockerfile: Dockerfile
     profiles: ["prod"]
     volumes:
-       - .:/usr/src/simple-twitch
-       - node_modules:/usr/src/simple-twitch/node_modules
+       - .:/usr/src/simple-gallery
+       - node_modules:/usr/src/simple-gallery/node_modules
     command: sh -c "npm install && npm run build:prod"
 
-  st-angular-test:
+  sg-angular-test:
     build:
       context: .
       dockerfile: Dockerfile
@@ -30,21 +30,21 @@ services:
       - CI=true
       - NG_CLI_ANALYTICS=false
     volumes:
-       - .:/usr/src/simple-twitch
-       - node_modules:/usr/src/simple-twitch/node_modules
+       - .:/usr/src/simple-gallery
+       - node_modules:/usr/src/simple-gallery/node_modules
     command: sh -c "npm install && npm run test:ci"
 
-  st-angular-e2e:
+  sg-angular-e2e:
     image: mcr.microsoft.com/playwright:v1.64.1-noble
     profiles: ["test"]
-    working_dir: /usr/src/simple-twitch
+    working_dir: /usr/src/simple-gallery
     ipc: host
     environment:
       - CI=true
       - NG_CLI_ANALYTICS=false
     volumes:
-       - .:/usr/src/simple-twitch
-       - node_modules:/usr/src/simple-twitch/node_modules
+       - .:/usr/src/simple-gallery
+       - node_modules:/usr/src/simple-gallery/node_modules
     command: sh -c "npm install && npm run e2e"
 
 volumes:

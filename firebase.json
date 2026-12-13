@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "dist/simple-twitch",
+    "public": "dist/simple-gallery",
     "ignore": [
       "firebase.json",
       "**/.*",
