@@ -1,13 +1,15 @@
 .main-container {
-  margin-bottom: 10px;
+    transition: background-color var(--transition);
 }
 
 .main-container:hover {
-    background: rgba(160, 160, 160, 0.178);
+    background-color: var(--color-surface-hover);
     cursor: pointer;
 }
+
 .channel-name {
-    color: white;
+    color: var(--color-text);
+    font-size: 14px;
     margin: 5px;
 }
 

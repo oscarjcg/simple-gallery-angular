@@ -1,15 +1,16 @@
-
-
-.mainContainer{
-    background: black; 
+.mainContainer {
+    background: var(--color-bg);
 }
 
 .page {
-    overflow: auto; 
+    overflow: auto;
 }
 
 .info {
+    padding: 10px 16px;
+
     p {
-        color: white;
+        color: var(--color-text-muted);
+        margin: 0;
     }
 }

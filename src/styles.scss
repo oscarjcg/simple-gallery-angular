@@ -1,42 +1,69 @@
-/* You can add global styles to this file, and also import other style files */
-$main-color: #c466d4;
-$normal-text-color: white;
+/* Global styles. Shared component styles live in src/_theme.scss. */
+@import 'theme';
 
-.active-purple {
-    background-color: rgb(85, 85, 85);
-    color: white;
-    border: 2px solid transparent;
-    border-bottom-left-radius: 5px;
-    border-top-left-radius: 5px;
+/* Design tokens: change the look of the whole app from here. */
+:root {
+  /* Dark scrollbars and form controls */
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest */
+  --color-bg: #0f0f12;
+  --color-surface: #16161a;
+  --color-surface-raised: #1d1d22;
+  --color-surface-hover: #26262c;
+  --color-border: #26262c;
+
+  /* Text */
+  --color-text: #efeff1;
+  --color-text-muted: #a1a1aa;
+
+  /* Main color */
+  --color-primary: #2ec4b6;
+  --color-primary-light: #7fdcd3;
+  --color-on-primary: #0f0f12;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --transition: 150ms ease;
+
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", "Helvetica Neue", sans-serif;
 }
 
-.active-purple:focus {
-    border: 2px solid $main-color;
-    box-shadow: 0 0 0 1px $main-color;
-    background-color: black;
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover,
+a:focus {
+  color: var(--color-primary-light);
+}
+
+hr {
+  border-top-color: var(--color-border);
 }
 
 ::placeholder {
-    color: rgb(196, 196, 196);
+  color: var(--color-text-muted);
 }
 
-.link {
-    color: $normal-text-color;
-    text-decoration: none;
-}
-
-.link-hover:hover {
-    color: $main-color;
-}
-
-.nopadding {
-    // padding: 0 !important;
-    // margin: 0 !important;
-    padding: 0;
-    margin: 0;
- }
-
- ::selection {
-    color: $normal-text-color;
-    background: $main-color;
+::selection {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
 }

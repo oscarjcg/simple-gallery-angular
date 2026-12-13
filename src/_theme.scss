@@ -1,0 +1,91 @@
+// Shared styles for components. Import it with `@import 'src/theme';`.
+// The colors are the CSS custom properties defined in src/styles.scss,
+// so the look of the whole app is changed from there.
+
+$main-color: var(--color-primary);
+$normal-text-color: var(--color-text);
+
+// Text input (search bar, chat)
+.active-purple {
+    outline: none;
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    box-shadow: none;
+    padding: 0 10px;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.active-purple:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: var(--color-bg);
+    box-shadow: none;
+}
+
+.active-purple::placeholder {
+    color: var(--color-text-muted);
+}
+
+// Text link that turns to the main color on hover
+.link {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.link-hover:hover,
+.link-hover:focus {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.nopadding {
+    padding: 0;
+    margin: 0;
+}
+
+// Section tab (Browse and Game pages)
+@mixin tab-link {
+    display: inline-block;
+    margin-right: 20px;
+    padding: 15px 0 8px;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+
+    &:hover,
+    &:focus {
+        color: var(--color-text);
+        text-decoration: none;
+    }
+
+    &.active {
+        color: var(--color-primary);
+        border-bottom-color: var(--color-primary);
+    }
+}
+
+// "Filter by" row with the search bar (Browse and Game pages)
+@mixin filter-row {
+    .container-search-bar {
+        display: flex;
+        align-items: center;
+        padding-top: 30px;
+        padding-bottom: 20px;
+
+        input {
+            width: 200px;
+        }
+    }
+
+    .filter-text {
+        color: var(--color-text-muted);
+        padding-right: 20px;
+        margin: 0;
+    }
+}

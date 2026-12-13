@@ -1,20 +1,36 @@
-@import 'src/styles';
+@import 'src/theme';
 
 .main-container {
     width: 320px;
-    padding-right: 20px; 
+    padding-right: 20px;
+    margin-bottom: 20px;
 }
 
 .channel-name {
     @extend .link;
     @extend .link-hover;
+    font-weight: 600;
+    padding-left: 8px;
+}
+
+.avatar {
+    border-radius: 50%;
+}
+
+.details {
+    display: flex;
+    align-items: center;
+    padding-top: 8px;
 }
 
 .image {
     border: 2px solid transparent;
+    border-radius: var(--radius);
+    transition: border-color var(--transition), transform var(--transition);
 }
 
 .image:hover {
-    border: 2px solid $main-color;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
     cursor: pointer;
 }

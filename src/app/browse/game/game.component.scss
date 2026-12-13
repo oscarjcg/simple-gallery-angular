@@ -1,50 +1,31 @@
-@import 'src/styles';
-
-$bg-color: black; 
+@import 'src/theme';
 
 .main-container {
-    background-color: $bg-color;    
+    background-color: var(--color-bg);
     overflow: auto;
 }
 
 .header {
     display: flex;
+    align-items: center;
     padding-top: 20px;
     padding-bottom: 20px;
 }
 
-.feature-container {
-    display: flex;
+.image {
+    margin-right: 20px;
+    border-radius: var(--radius);
 }
 
 .title {
-    color: $normal-text-color;
+    color: var(--color-text);
     padding-right: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .feature-title {
-    @extend .link;
-    padding-right: 20px;
-    padding-bottom: 15px;
-    
-    font-size: 20px;    
+    @include tab-link;
 }
 
-.feature-title:hover {
-    @extend .link-hover;
-}
-
-.container-search-bar {
-    display: flex; 
-    align-items: center;
-    padding-top: 30px;   
-    padding-bottom: 20px;
-    input {
-        width: 200px;
-    }
-}
-
-.active {    
-    color: $main-color;    
-    border-bottom: 3px solid $main-color;
-} 
+@include filter-row;

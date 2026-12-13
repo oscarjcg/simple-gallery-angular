@@ -1,43 +1,53 @@
-@import 'src/styles';
-
-$bg-color: rgb(34, 34, 34);
+@import 'src/theme';
 
 .main-container {
     display: flex;
     align-items: center;
-    background-color: $bg-color;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
 }
 
-p {
-    color: $main-color;
+app-search-bar {
+    margin-left: 16px;
+}
+
+.navbar-brand {
+    margin: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    color: var(--color-text);
+    font-size: 20px;
+    letter-spacing: -0.02em;
 }
 
 .list {
-  display: flex;
-    li:not(.active) {
-        a {
-            color: $normal-text-color;
-        }
-    }
+    display: flex;
 
     li {
+        border-top: 3px solid transparent;
+        border-bottom: 3px solid transparent;
+
         a {
+            color: var(--color-text-muted);
+            font-weight: 500;
             background-color: transparent;
+            transition: color var(--transition);
         }
-        a:hover {
-            color: $main-color;
-            background-color: transparent;
-        }
-        a:visited {
+
+        a:hover,
+        a:focus {
+            color: var(--color-text);
             background-color: transparent;
         }
     }
-}
 
-.active {
-    a {
-        color: $main-color;
+    li.active {
+        border-bottom-color: var(--color-primary);
+
+        a,
+        a:hover,
+        a:focus {
+            color: var(--color-primary);
+        }
     }
-    border-bottom: 3px solid $main-color;
 }
-

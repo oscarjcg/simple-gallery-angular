@@ -1,51 +1,49 @@
-@import 'src/styles';
-
-$bg-color: rgb(34, 34, 34); 
-$border-color: 1px solid black;
+@import 'src/theme';
 
 .main-container {
     display: flex;
     align-items: center;
-    background-color: $bg-color;
-    border: $border-color;    
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 16px;
+}
+
+.avatar {
+    border-radius: 50%;
+    margin-right: 10px;
 }
 
 .channel-name {
     @extend .link;
     @extend .link-hover;
     cursor: pointer;
-    font-size: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    padding-right: 40px;
 }
 
 ul {
     li {
-        a {            
-            background-color: transparent;            
-        }
-        a:not(.active) {
-            color: $normal-text-color;            
-        }
-    }    
-}
-
-ul {
-    li {
-        a:hover {
-            color: $main-color;
+        a {
+            color: var(--color-text-muted);
+            font-weight: 500;
             background-color: transparent;
+            border-top: 3px solid transparent;
+            border-bottom: 3px solid transparent;
+            transition: color var(--transition);
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--color-text);
+            background-color: transparent;
+        }
+
+        a.active,
+        a.active:hover,
+        a.active:focus {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
         }
     }
 }
-
-ul {
-    li {
-        a:visited {         
-            background-color: transparent;
-        }
-    }
-}
-
-.active {    
-    color: $main-color;    
-    border-bottom: 3px solid $main-color;
-} 

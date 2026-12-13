@@ -1,37 +1,51 @@
-@import 'src/styles.scss';
-
 .title {
     margin: 0;
     padding-top: 20px;
     padding-bottom: 20px;
-    color: white;
+    color: var(--color-text);
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 .link-category {
-    color: $main-color;
-    
+    color: var(--color-primary);
+    transition: color var(--transition);
 }
 
-.link-category:hover {
-    color: #c78bd1;
+.link-category:hover,
+.link-category:focus {
+    color: var(--color-primary-light);
+    text-decoration: none;
 }
 
 .main-container {
     display: flex;
-    flex-wrap: wrap; 
+    flex-wrap: wrap;
 }
 
 .more-container {
-    display: flex;  
+    display: flex;
+    align-items: center;
 }
 
-.more {   
-    color: $main-color;
+.line {
+    flex-grow: 1;
+    align-self: center;
+    border: none;
+    border-top: 1px solid var(--color-border);
+}
+
+.more {
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    padding: 7px;
-    border-radius: 5px;
+    margin: 0;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition);
 }
 
 .more:hover {
-    background-color: rgba(255, 255, 255, 0.151);
+    background-color: var(--color-surface-hover);
 }
