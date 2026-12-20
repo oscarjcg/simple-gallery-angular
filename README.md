@@ -24,7 +24,7 @@
     * Content: YouTube video or 3D model
     * Chat: Comments
 * Backend:
-    * Github: https://github.com/oscarjcg/st-dotnet
+    * Github: https://github.com/oscarjcg/simple-gallery-dotnet
 
 **Development environment**:
 * **Operating system:** Windows 11 64-bit
